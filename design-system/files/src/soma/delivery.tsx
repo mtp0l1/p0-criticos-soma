@@ -255,8 +255,8 @@ export function ReminderCard({ title = 'Lembrar da próxima entrega', descriptio
 /* --------------------------------------------------------- ShareImpactModal */
 
 export interface ShareImpactModalProps {
-  /** Três números da entrega, como em `ImpactTiles` ("3,2 kg" · "reciclados"). `highlight` pinta os pontos. */
-  stats: Array<{ value: string; label: string; highlight?: boolean }>;
+  /** A imagem que vai ser enviada: logo oficial, o que a pessoa fez e o link com o código. Sem pontos. */
+  preview: { logo?: React.ReactNode; headline: string; detail: string; callToAction: string; link: string };
   /** Destinos do compartilhamento: Mensagem, Rede social, Copiar link. */
   options: Array<{ icon: IconName; label: string; onClick?: () => void }>;
   trigger?: React.ReactNode;
@@ -266,24 +266,25 @@ export interface ShareImpactModalProps {
   /** false = sem película (use só em exemplos). */
   modal?: boolean;
 }
-/** Modal "Compartilhar meu impacto" (Tela 16 e Meu impacto): resumo em três números, três destinos em círculos e "Fechar". */
-export function ShareImpactModal({ stats, options, trigger, open, defaultOpen, onOpenChange, modal = true }: ShareImpactModalProps) {
+/** Modal "Compartilhar meu impacto" (Tela 16): prévia da imagem enviada, três destinos em círculos e "Fechar". */
+export function ShareImpactModal({ preview, options, trigger, open, defaultOpen, onOpenChange, modal = true }: ShareImpactModalProps) {
   return (
     <Sheet open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange} modal={modal}>
       {trigger && <SheetTrigger asChild>{trigger}</SheetTrigger>}
       <SheetContent side="bottom" className="gap-micro rounded-t-xl bg-background px-xsmall pb-medium pt-small">
         <div className="grid gap-nano">
           <SheetTitle className="screen-title !text-[18px] !font-bold !leading-6 m-0 text-left">Compartilhar meu impacto</SheetTitle>
-          <SheetDescription className="body-small m-0 text-left text-muted-foreground">Mostre o que você já fez e inspire mais gente a reciclar.</SheetDescription>
+          <SheetDescription className="body-small m-0 text-left text-muted-foreground">Esta é a imagem que vai ser enviada.</SheetDescription>
         </div>
-        <dl className="m-0 grid auto-cols-fr grid-flow-col gap-nano rounded-lg bg-surface-inverse p-micro text-text-inverse">
-          {stats.map((s) => (
-            <div key={s.label} className="grid content-start gap-[2px]">
-              <dd className="m-0 whitespace-nowrap text-[18px] font-bold leading-6 text-icon-brand">{s.value}</dd>
-              <dt className={cn('caption order-last', s.highlight && 'font-bold')}>{s.label}</dt>
-            </div>
-          ))}
-        </dl>
+        <figure className="m-0 grid gap-nano rounded-lg border border-border bg-surface-primary p-micro">
+          {preview.logo ?? <span className="text-[18px] font-bold leading-6">so+ma</span>}
+          <p className="m-0 text-[28px] font-bold leading-8">{preview.headline}</p>
+          <p className="body-small m-0 text-muted-foreground">{preview.detail}</p>
+          <figcaption className="grid gap-[2px] border-0 border-t border-solid border-border pt-nano">
+            <span className="body-small font-bold">{preview.callToAction}</span>
+            <span className="caption break-all font-bold text-text-link">{preview.link}</span>
+          </figcaption>
+        </figure>
         <ul className="m-0 grid list-none grid-flow-col auto-cols-fr p-0">
           {options.map((o) => (
             <li key={o.label} className="grid justify-items-center">

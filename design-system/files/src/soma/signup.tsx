@@ -178,10 +178,10 @@ export interface InviteMessageExampleProps {
 /** Simulação de conversa que mostra onde está o código dentro da mensagem de convite. Ilustração: o leitor de tela recebe a mensagem inteira. */
 export function InviteMessageExample({ sender = 'Ana', code = 'REC7X4KP', className }: InviteMessageExampleProps) {
   return (
-    <div role="img" aria-label={`Exemplo de mensagem de convite de ${sender}: Oi! Estou reciclando e ganhando pontos. Entra comigo usando meu código de convite: ${code}`} className={cn('grid gap-nano rounded-lg bg-surface-secondary p-micro text-foreground', className)}>
+    <div role="img" aria-label={`Exemplo de mensagem de convite de ${sender}: Oi! Estou reciclando no so+ma vantagens pelo meio ambiente. Vem comigo? Meu código é: ${code}`} className={cn('grid gap-nano rounded-lg bg-surface-secondary p-micro text-foreground', className)}>
       <span className="caption text-muted-foreground">{sender}</span>
       <div className="body-small grid justify-items-start gap-nano rounded-lg bg-surface-primary p-micro">
-        <span>Oi! Estou reciclando e ganhando pontos. Entra comigo usando meu código de convite:</span>
+        <span>Oi! Estou reciclando no so+ma vantagens pelo meio ambiente. Vem comigo? Meu código é:</span>
         <span className="rounded-md border border-border-highlight bg-surface-tint-peach px-micro py-[6px] font-bold tracking-[0.08em] text-text-link">{code}</span>
       </div>
       <span aria-hidden className="caption font-bold text-text-link">↑ Este é o código</span>

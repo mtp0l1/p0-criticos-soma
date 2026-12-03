@@ -22,7 +22,7 @@ export function StatusChip({ status, children }: StatusChipProps) {
 }
 
 export interface TagProps { icon?: IconName; children: React.ReactNode }
-/** Etiqueta de categoria (Plástico, Cartonado), sobre Badge. Não é tocável. */
+/** Etiqueta de categoria (Plástico, Caixa longa vida), sobre Badge. Não é tocável. */
 export function Tag({ icon, children }: TagProps) {
   return <Badge tone="caution">{icon && <Icon name={icon} />}{children}</Badge>;
 }

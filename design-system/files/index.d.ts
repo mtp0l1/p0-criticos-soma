@@ -1055,7 +1055,7 @@ export interface TagProps {
 	icon?: IconName;
 	children: React$1.ReactNode;
 }
-/** Etiqueta de categoria (Plástico, Cartonado), sobre Badge. Não é tocável. */
+/** Etiqueta de categoria (Plástico, Caixa longa vida), sobre Badge. Não é tocável. */
 export declare function Tag({ icon, children }: TagProps): React$1.JSX.Element;
 export interface ThumbProps {
 	src?: string;
@@ -1881,12 +1881,14 @@ export interface ReminderCardProps {
 /** Lembrete da próxima entrega (Telas 12 a 15): data sugerida e "Adicionar ao calendário". */
 export declare function ReminderCard({ title, description, date, onDatePress, added, onAdd, className }: ReminderCardProps): React$1.JSX.Element;
 export interface ShareImpactModalProps {
-	/** Três números da entrega, como em `ImpactTiles` ("3,2 kg" · "reciclados"). `highlight` pinta os pontos. */
-	stats: Array<{
-		value: string;
-		label: string;
-		highlight?: boolean;
-	}>;
+	/** A imagem que vai ser enviada: logo oficial, o que a pessoa fez e o link com o código. Sem pontos. */
+	preview: {
+		logo?: React$1.ReactNode;
+		headline: string;
+		detail: string;
+		callToAction: string;
+		link: string;
+	};
 	/** Destinos do compartilhamento: Mensagem, Rede social, Copiar link. */
 	options: Array<{
 		icon: IconName;
@@ -1901,7 +1903,7 @@ export interface ShareImpactModalProps {
 	modal?: boolean;
 }
 /** Modal "Compartilhar meu impacto" (Tela 16 e Meu impacto): resumo em três números, três destinos em círculos e "Fechar". */
-export declare function ShareImpactModal({ stats, options, trigger, open, defaultOpen, onOpenChange, modal }: ShareImpactModalProps): React$1.JSX.Element;
+export declare function ShareImpactModal({ preview, options, trigger, open, defaultOpen, onOpenChange, modal }: ShareImpactModalProps): React$1.JSX.Element;
 export interface InstitutionRowProps {
 	name: string;
 	description: string;
