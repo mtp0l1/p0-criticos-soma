@@ -157,7 +157,7 @@ Como usar: ache a necessidade da tela na coluna "Usar para". Se achar, use o com
 | `ResultScreen` | Tela de resultado ou pedido: sucesso, erro ou permissão (contatos, notificação). | deixar o fluxo sem uma ação principal clara. |
 | `Skeleton` | Esqueleto de carregamento para texto, linha com miniatura e card. | ficar no lugar do erro: se a carga falhar, mostre `Message`. |
 | `Spinner` | Indicador de espera sem duração conhecida. | usar quando se sabe a duração (use `Progress`). |
-| `Tag` | Etiqueta de categoria (Plástico, Cartonado). | ser tocável nem passar de uma palavra ou duas. |
+| `Tag` | Etiqueta de categoria (Plástico, Caixa longa vida). | ser tocável nem passar de uma palavra ou duas. |
 | `Toast` | Aviso curto e passageiro: erro, confirmação, aviso neutro ou novidade do ranking, sempre com ícone e uma frase. | guardar informação que a pessoa precisa reler; some sozinho. |
 | `Toaster` | Provedor de avisos passageiros, com fila, tempo e gesto de dispensar. | montar mais de um provedor por produto. |
 
@@ -173,7 +173,7 @@ Como usar: ache a necessidade da tela na coluna "Usar para". Se achar, use o com
 | `DropdownMenu` | Menu de ações de um item, aberto por um botão. | esconder ação principal da tela. |
 | `Modal` | Modal de confirmação ou de escolha, com título, texto curto ou conteúdo, e uma única ação. | ter mais de uma ação principal nem esconder a saída. |
 | `Popover` | Balão de ajuda curta que abre ao tocar. | guardar ação obrigatória; é só ajuda curta. |
-| `ShareImpactModal` | Modal "Compartilhar meu impacto": resume os números da entrega e oferece três caminhos para compartilhar. | passar de três caminhos de compartilhar. |
+| `ShareImpactModal` | Modal "Compartilhar meu impacto": mostra a imagem que vai ser enviada e oferece três caminhos para compartilhar. | passar de três caminhos de compartilhar. |
 | `Sheet` | Bottom sheet. | usar para confirmação destrutiva (use `AlertDialog`). |
 
 ## Layout e conteúdo
