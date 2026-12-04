@@ -12,6 +12,15 @@ Leia isto primeiro. Vale para qualquer IA (Claude, Claude Design, IA do Figma, C
 6. `1-gerar-telas-com-ia.md` (processo e índice) e `2-padroes-de-tela.md` (como cada tela fecha).
 7. `7-regras-e-verificacoes.md`: regras com ID, o que o script confere e o que ainda é revisão humana.
 
+## Regras de tela (04/12)
+
+- Espaçamento entre blocos: 8, 16, 24 ou 32; o 4 só entre título e linha de apoio.
+- Botão grande 56 de altura, médio 48, 24 nas laterais. Dois lado a lado dividem a largura.
+- Texto nunca passa por baixo de ícone: quebra em até duas linhas e a linha cresce.
+- Traço de ícone nas telas: 1,25 até 12 px; 1,5 até 24 px; 1,75 acima.
+- Sem ícone em botão com texto, título de cartão ou como enfeite.
+- Item indisponível: cartão a 45% de opacidade, sem toque e sem etiqueta.
+
 ## Regras de composição
 
 - **CMP-01** Só use componentes que têm contrato (README com Usar para, Nunca e Verificado por).
