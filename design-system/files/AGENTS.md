@@ -28,6 +28,8 @@ Leia isto primeiro. Vale para qualquer IA (Claude, Claude Design, IA do Figma, C
 - **CMP-03** Peça nova entra rotulada `##Nome##` com quatro dados: nome, tarefa que resolve, motivo de não caber no que existe e origem (tela do Figma ou pedido). Sem os quatro, não entra.
 - **CMP-04** Não mude o desenho de um componente por `className` ou `style`: cor, raio, altura e espaço vêm das props e dos tokens.
 - **CMP-05** Toda tela tem um só cabeçalho (`Header`): título centralizado, mesma altura, voltar em círculo à esquerda e, à direita, só a ajuda (`?`) no Início e nas telas do cadastro; nas demais telas não há ação à direita. Título grande à esquerda não existe.
+- **CMP-06** Ícone em lista aparece uma vez, no título da seção, e não em cada item. Se todos os itens teriam o mesmo ícone ou um escolhido sem critério, não use; mantenha só quando o desenho diferencia o item (materiais). Seta de linha só quando a linha inteira leva a outra tela. Passou de 5 ícones de conteúdo na tela, revise.
+- **CMP-07** Cada contexto tem uma folga fixa, igual dos quatro lados: tela 20, folha 20, cartão 16, campo e busca 20 nas laterais, chip 12 (16 em chip de status), barra de abas 8. Texto nunca tem folga diferente à esquerda e à direita nem encosta na borda. Texto que não cabe quebra em outra linha (largura do bloco fixa, altura automática). Rótulo e valor de campo alinham à esquerda, na mesma margem. Título de folha usa o estilo de 22px.
 - Prefira o núcleo. Use um módulo de produto só quando o produto tem a funcionalidade dele. Nome de peça nova vem da tarefa, nunca do produto.
 
 ## Valores que se conferem
