@@ -18,6 +18,7 @@ Leia isto primeiro. Vale para qualquer IA (Claude, Claude Design, IA do Figma, C
 - **CMP-02** Não crie variante. Se a necessidade não cabe nas variantes que existem, é peça nova (CMP-03).
 - **CMP-03** Peça nova entra rotulada `##Nome##` com quatro dados: nome, tarefa que resolve, motivo de não caber no que existe e origem (tela do Figma ou pedido). Sem os quatro, não entra.
 - **CMP-04** Não mude o desenho de um componente por `className` ou `style`: cor, raio, altura e espaço vêm das props e dos tokens.
+- **CMP-05** Ícone em lista aparece uma vez, no título da seção, e não em cada item. Se todos os itens teriam o mesmo ícone ou um escolhido sem critério, não use; mantenha só quando o desenho diferencia o item (materiais). Seta de linha só quando a linha inteira leva a outra tela. Passou de 5 ícones de conteúdo na tela, revise.
 - Prefira o núcleo. Use um módulo de produto só quando o produto tem a funcionalidade dele. Nome de peça nova vem da tarefa, nunca do produto.
 
 ## Valores que se conferem
