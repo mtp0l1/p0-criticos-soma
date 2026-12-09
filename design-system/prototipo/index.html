@@ -68,6 +68,11 @@ main{position:relative;display:flex;flex-direction:column;align-items:center;jus
 .screen svg.in-back{animation:inB .4s var(--spring-push,var(--ease))}
 @keyframes inF{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
 @keyframes inB{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+/* estados dos botões das telas: hover, pressionado e foco por teclado */
+@media (hover:hover){.screen .tap:hover,.sheetlayer .tap:hover{filter:brightness(.94)}}
+.screen .tap.down,.sheetlayer .tap.down{filter:brightness(.88)}
+.screen .tap:focus-visible,.sheetlayer .tap:focus-visible{outline:2px solid #21344e;outline-offset:3px}
+@media (forced-colors:active){.screen .tap:focus-visible,.sheetlayer .tap:focus-visible{outline:2px solid CanvasText}}
 .screen .tap{cursor:pointer}
 .screen .tap{transform-box:fill-box;transform-origin:center;transition:scale .25s var(--ease)}.screen .tap.down{scale:.97;transition:scale .1s ease-out}.screen .tap.press{animation:none}
 @keyframes press{0%{opacity:.55}100%{opacity:1}}
@@ -370,7 +375,7 @@ function engine(svg,id,dir){
     const par=e.parentNode&&e.parentNode.closest?e.parentNode.closest('.tap'):null; if(par&&!/^(agendada|sem agendamento)$/.test(par.getAttribute('data-lb')||'')) continue; e.classList.add('tap'); let go=autoTarget(nm,e); if(go==='@todo'&&par) go=par.getAttribute('data-go'); if(!/^@/.test(go)&&!SC[go]&&!go.includes('|')) go='@todo';
     e.setAttribute('data-go',go); e.setAttribute('data-lb',nm.replace(/^[^·]*· ?/,'')||nm); if(go==='@todo') ctx.unmapped.push(nm);
   }
-  svg.querySelectorAll('.tap').forEach(addHotbox);
+  svg.querySelectorAll('.tap').forEach(addHotbox); a11yTaps(svg);
   // 3) rolagem vertical
   const sc=[...root.children].find(e=>e.tagName==='g'&&decId(e)==='Conteúdo rolável');
   if(sc){
@@ -602,6 +607,7 @@ function closeMenu(){document.body.classList.remove('menu');}
 $('#menuBtn').onclick=()=>document.body.classList.toggle('menu');
 $('#prev').onclick=()=>step(-1); $('#next').onclick=()=>step(1); $('#backBtn').onclick=back;
 addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('tap')){ e.preventDefault(); e.target.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true})); return; }
   if(e.target&&e.target.tagName==='INPUT'&&e.key!=='Escape') return;
   if(e.key==='Escape'){ if(sheetOpen.id){ closeSheet(); return; } if($('#ov').classList.contains('on'))closeOv(); else if(document.body.classList.contains('menu'))closeMenu(); else back(); return; }
   if(e.metaKey||e.ctrlKey||e.altKey||$('#ov').classList.contains('on')) return;
@@ -944,7 +950,7 @@ async function openSheet(id,fromTap){
   // toques
   const all=[...svg.querySelectorAll('g')];
   for(const e of all){ const nm=decId(e); if(!AUTO.test(nm)||e.closest('.tap')||e.querySelector('.tap')) continue; e.classList.add('tap'); let go_=autoTarget(nm,e,true); if(!/^[@]/.test(go_)&&!SC[go_]&&!go_.includes('|')) go_='@todo'; e.setAttribute('data-go',go_); e.setAttribute('data-lb',nm.replace(/^[^·]*· ?/,'')||nm); }
-  svg.querySelectorAll('.tap').forEach(addHotbox);
+  svg.querySelectorAll('.tap').forEach(addHotbox); a11yTaps(svg);
   setupFields(svg,stores.sheet,id);
   setupFolhaZE(svg);
   setupEndereco(svg,stores.sheet,id);
@@ -1096,6 +1102,7 @@ function cleanLayers(root){
 
 /* ---- resolução do toque: qualquer ponto dentro da área de um botão vale ---- */
 function rootIdx(el,svg){ const root=[...svg.children].find(e=>e.tagName==='g'); if(!root) return -1; let n=el; while(n&&n.parentNode&&n.parentNode!==root) n=n.parentNode; if(!n||n.parentNode!==root) return -1; return [...root.children].indexOf(n); }
+function a11yTaps(root){ root.querySelectorAll('.tap').forEach(t=>{ if(t.classList.contains('hotbox')||t.hasAttribute('tabindex')) return; t.setAttribute('tabindex','0'); t.setAttribute('role','button'); const lb=t.getAttribute('data-lb'); if(lb) t.setAttribute('aria-label',lb); }); }
 function resolveTap(e,scope){
   const svg=scope.querySelector('svg'); if(!svg) return null;
   const direct=e.target.closest&&e.target.closest('.tap'); if(direct&&scope.contains(direct)) return direct;
