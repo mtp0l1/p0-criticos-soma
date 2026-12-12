@@ -30,6 +30,7 @@ Leia isto primeiro. Vale para qualquer IA (Claude, Claude Design, IA do Figma, C
 - **CMP-05** Toda tela tem um só cabeçalho (`Header`): título centralizado, mesma altura, voltar em círculo à esquerda e, à direita, só a ajuda (`?`) no Início e nas telas do cadastro; nas demais telas não há ação à direita. Título grande à esquerda não existe.
 - **CMP-06** Ícone em lista aparece uma vez, no título da seção, e não em cada item. Se todos os itens teriam o mesmo ícone ou um escolhido sem critério, não use; mantenha só quando o desenho diferencia o item (materiais). Seta de linha só quando a linha inteira leva a outra tela. Passou de 5 ícones de conteúdo na tela, revise.
 - **CMP-07** Cada contexto tem uma folga fixa, igual dos quatro lados: tela 20, folha 20, cartão 16, campo e busca 20 nas laterais, chip 12 (16 em chip de status), barra de abas 8. Texto nunca tem folga diferente à esquerda e à direita nem encosta na borda. Texto que não cabe quebra em outra linha (largura do bloco fixa, altura automática). Rótulo e valor de campo alinham à esquerda, na mesma margem. Título de folha usa o estilo de 22px.
+- **CMP-08** Espaço entre elementos, na base de 4 e 8: título → subtítulo 8; rótulo → valor do campo 4; itens dentro de cartão 8 a 12; título da folha → primeiro cartão 8 a 12; entre blocos 16 (24 entre seções da tela); cabeçalho → formulário 32. Subtítulo nunca encosta no cabeçalho.
 - Prefira o núcleo. Use um módulo de produto só quando o produto tem a funcionalidade dele. Nome de peça nova vem da tarefa, nunca do produto.
 
 ## Valores que se conferem
@@ -41,6 +42,10 @@ Leia isto primeiro. Vale para qualquer IA (Claude, Claude Design, IA do Figma, C
 | Campo de texto | 68px, rótulo flutuante (`size-input`) |
 | Bloco de ação fixo | termina 12px acima da barra inferior; nunca fica sob ela |
 | Título de bloco → conteúdo | 8px (`space-nano`) |
+| Rótulo → valor do campo | 4px (`space-xnano`) |
+| Itens dentro de cartão | 8 a 12px (`space-nano` a `space-micro`) |
+| Título da folha → primeiro cartão | 8 a 12px |
+| Cabeçalho → formulário (cadastro) | 32px (`space-medium`) |
 | Entre blocos da tela | 24px (`space-small`) |
 | Escala de espaço | 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 (meios-passos de 6, 10, 14 e 18 só dentro de componentes) |
 | Escala de texto | 12 · 14 · 15 · 16 · 17 · 18 · 22 · 28 · 32 · 48px, em 16 estilos (só `tab-label` tem 11px). Tracking acompanha o tamanho. |
