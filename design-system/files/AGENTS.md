@@ -31,6 +31,7 @@ Leia isto primeiro. Vale para qualquer IA (Claude, Claude Design, IA do Figma, C
 - **CMP-06** Ícone em lista aparece uma vez, no título da seção, e não em cada item. Se todos os itens teriam o mesmo ícone ou um escolhido sem critério, não use; mantenha só quando o desenho diferencia o item (materiais). Seta de linha só quando a linha inteira leva a outra tela. Passou de 5 ícones de conteúdo na tela, revise.
 - **CMP-07** Cada contexto tem uma folga fixa, igual dos quatro lados: tela 20, folha 20, cartão 16, campo e busca 20 nas laterais, chip 12 (16 em chip de status), barra de abas 8. Texto nunca tem folga diferente à esquerda e à direita nem encosta na borda. Texto que não cabe quebra em outra linha (largura do bloco fixa, altura automática). Rótulo e valor de campo alinham à esquerda, na mesma margem. Título de folha usa o estilo de 22px.
 - **CMP-08** Espaço entre elementos, na base de 4 e 8: título → subtítulo 8; rótulo → valor do campo 4; itens dentro de cartão 8 a 12; título da folha → primeiro cartão 8 a 12; entre blocos 16 (24 entre seções da tela); cabeçalho → formulário 32. Subtítulo nunca encosta no cabeçalho.
+- **CMP-09** Campanha de pontos aparece uma vez, num aviso no topo da lista, com o prazo ("Campanha do vidro: 2× pontos até 12 de dez"). Não repita selo de campanha em cada cartão nem em cada linha. Filtro de categoria do catálogo é só texto.
 - Prefira o núcleo. Use um módulo de produto só quando o produto tem a funcionalidade dele. Nome de peça nova vem da tarefa, nunca do produto.
 
 ## Valores que se conferem

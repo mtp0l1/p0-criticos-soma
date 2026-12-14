@@ -28,6 +28,7 @@ for s in P['sections']:
             cards+=f'<a href="prototipo/#{k}" target="_blank" rel="noopener"><figure><img loading="lazy" src="assets/telas-v2/{k}.{ext}" alt="Tela {E_(m["code"])}: {E_(m["title"])}" width="300" height="650"><figcaption><b>{E_(m["code"])} · {E_(m["title"])}</b><span>{E_(g["title"])}</span></figcaption></figure></a>'
     n=sum(len(g['ids']) for g in s['groups'])
     body+=f'<section class="doc-section" id="{E_(s["id"])}" aria-labelledby="{E_(s["id"])}-t"><header class="doc-section__header"><div><h2 class="doc-section__title" id="{E_(s["id"])}-t">{E_(s["title"])}</h2><p class="doc-section__desc">{E_(s.get("blurb",""))} {n} telas.</p></div></header><div class="tv2">{cards}</div></section>'
+total=len({i for s in P['sections'] for g in s['groups'] for i in g['ids']})
 nav=''.join(f'<button type="button" class="doc-nav__link" data-target="{E_(s["id"])}">{E_(s["title"])}</button>' for s in P['sections'])
 page=f'<div class="page doc">{css}<header class="doc-header"><div><p class="doc-header__eyebrow">Padrões</p><h1 class="doc-header__title">Telas da v2</h1><p class="doc-header__lead">As {total} telas da versão 2 do app So+ma, a referência oficial do sistema. Toque em uma tela para abri-la no protótipo navegável, com todos os botões, campos e estados funcionando.</p><a class="tv2cta" href="prototipo/" target="_blank" rel="noopener">Abrir o protótipo navegável →</a></div></header><nav class="doc-nav" aria-label="Nesta página">{nav}</nav>{body}</div>'
 open(os.path.join(ds,'site/pages/padroes__telas-v2.js'),'w',encoding='utf-8').write('export default () => '+json.dumps(page,ensure_ascii=False)+';')
@@ -37,5 +38,6 @@ item='{label:"Telas da v2",icon:"smartphone",path:"/padroes/telas-v2",descriptio
 if 'padroes/telas-v2' not in s:
     k='{id:"padroes",label:"Padrões",items:['; assert k in s; s=s.replace(k,k+item,1)
 s=s.replace('Lexend em quatro pesos, com os estilos de texto do Figma.','Lexend em quatro pesos, com os 16 estilos de texto da versão 2.')
+s=re.sub(r'As \d+ telas oficiais da versão 2',f'As {total} telas oficiais da versão 2',s)
 open(p,'w',encoding='utf-8').write(s)
 print('telas',total,'miniaturas',len(os.listdir(out)))
